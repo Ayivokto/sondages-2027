@@ -90,3 +90,55 @@ body { padding: 16px; }
 .pt-details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
 .pt-details p, .pt-details li { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; max-width: 75ch; }
 .pt-details a { color: inherit; }
+
+/* ===== Charte inspirée de quelleia.com : kraft, encre, jaune, Montserrat ===== */
+@font-face { font-family: 'Montserrat Variable'; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url(fonts/montserrat-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Montserrat Variable'; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url(fonts/montserrat-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: ; }
+:root {
+  --encre: #1a1026; --encre2: #4a3950; --kraft: #f3eadb; --papier: #fff6e8; --jaune: #ffd84a; --survol: #ddf0ff;
+  --font-anthropic-sans: "Montserrat Variable", Montserrat, system-ui, sans-serif;
+  --font-anthropic-serif: "Montserrat Variable", Montserrat, system-ui, sans-serif;
+  --cds-radius: 0px;
+}
+html, body { background-color: var(--kraft); color: var(--encre); }
+body { background-image: radial-gradient(#1a102612 1.2px, transparent 1.4px); background-size: 14px 14px; padding: 24px 16px 48px; }
+.pt {
+  background: transparent; padding: 0; gap: 28px;
+  --color-bg: var(--papier); --color-panel: var(--papier); --color-fg: var(--encre); --color-fg-muted: var(--encre2);
+  --color-border-line: #1a102633; --cds-text-secondary: var(--encre2); --cds-chart-grid: #1a10261a; --cds-chart-axis: var(--encre);
+  --cds-chart-reference: var(--encre2); --cds-surface-popover: var(--papier); --cds-border: var(--encre); --cds-shadow-popover: 3px 3px 0 var(--encre);
+}
+.pt-title { font-weight: 900; text-transform: uppercase; letter-spacing: -0.03em; font-size: clamp(30px, 5.2vw, 56px); line-height: 1; }
+.pt-lede { font-weight: 500; }
+.pt-lede b { font-weight: 800; background: var(--jaune); padding: 0 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.pt-sub { color: var(--encre2); }
+.pt-last { background: var(--papier); border: 2px solid var(--encre); border-radius: 0; box-shadow: 2px 2px 0 var(--encre); color: var(--encre); font-weight: 600; }
+.pt-last b { font-weight: 800; }
+.pt-card { border: 3px solid var(--encre); box-shadow: 6px 6px 0 var(--encre); }
+.pt-card h2 { display: inline-block; background: var(--jaune); border: 2px solid var(--encre); box-shadow: 2px 2px 0 var(--encre); padding: 4px 10px; font-weight: 900; font-size: 15px; text-transform: uppercase; letter-spacing: .02em; }
+.pt-detail h2 { margin-bottom: 4px; }
+.pt-tile { border: 3px solid var(--encre); box-shadow: 4px 4px 0 var(--encre); }
+.pt-tile-name { color: var(--encre); font-weight: 700; }
+.pt-tile-num { font-weight: 900; letter-spacing: -0.02em; }
+.pt-chip { border: 2px solid var(--encre); border-radius: 8px; background: var(--papier); box-shadow: 2px 2px 0 var(--encre); font-weight: 700; transition: transform .12s, box-shadow .12s; }
+.pt-chip:hover { background: var(--survol); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--encre); }
+.pt-chip[aria-pressed="false"] { box-shadow: none; opacity: .55; }
+.pt-more .pt-chip, [data-retour] { text-transform: uppercase; font-size: 12px; font-weight: 800; }
+.dash-select { border: 2px solid var(--encre); border-radius: 8px; background: var(--papier); box-shadow: 2px 2px 0 var(--encre); font-weight: 700; color: var(--encre); }
+.dash-skeleton { background: #1a102614; }
+.pt-table { background: var(--papier); border: 2px solid var(--encre); }
+.pt-table th { background: var(--jaune); color: var(--encre); text-transform: uppercase; font-size: 11px; font-weight: 900; letter-spacing: .03em; border-bottom: 2px solid var(--encre); }
+.pt-table td { font-weight: 600; border-bottom-color: #1a102626; }
+.pt-row-link:hover td, .pt-row-link:focus td { background: var(--survol); }
+.pt-duel { border: 2px solid var(--encre); box-shadow: 3px 3px 0 var(--encre); }
+.pt-duel-top b { font-weight: 800; }
+.pt-split { border: 2px solid var(--encre); border-radius: 0; height: 14px; }
+.pt-tip { border: 2px solid var(--encre); }
+.pt-hyp-note { background: var(--survol); border: 2px solid var(--encre); border-radius: 0; }
+.pt-details { background: var(--papier); border: 3px solid var(--encre); box-shadow: 6px 6px 0 var(--encre); padding: 12px 18px; }
+.pt-details summary { font-weight: 900; text-transform: uppercase; }
+.pt-details p, .pt-details li { color: var(--encre2); }
