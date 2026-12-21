@@ -459,7 +459,17 @@
     const info = mk('p', 'pt-sub', 'Échantillon : ' + (+v[0].echantillon).toLocaleString('fr-FR') + ' personnes · ' + hyps.length + ' hypothèse' + (hyps.length > 1 ? 's' : '') + ' testée' + (hyps.length > 1 ? 's' : ''));
     const table = mk('table', 'pt-table pt-table-detail');
     const hr = mk('tr');
-    hr.append(mk('th', null, 'Candidat'), ...hyps.map((k) => mk('th', null, 'Hypothèse ' + k)), mk('th', null, 'Moyenne'));
+    // hovering, focusing or tapping a hypothesis shows who was tested in it
+    const note = mk('p', 'pt-sub pt-hyp-note', 'Survolez ou touchez une hypothèse pour voir les candidats testés.');
+    const who = (k) => v.filter((r) => +r.hypothese === k).sort((a, b) => b.score - a.score).map((r) => r.candidat);
+    const hth = hyps.map((k) => {
+      const names = who(k), txt = 'Hypothèse ' + k + ' (' + names.length + ' candidats) : ' + names.join(', ');
+      const th = mk('th', 'pt-hyp', 'Hypothèse ' + k); th.title = txt; th.tabIndex = 0;
+      const show = () => { note.textContent = txt; };
+      th.addEventListener('mouseenter', show); th.addEventListener('focus', show); th.addEventListener('click', show);
+      return th;
+    });
+    hr.append(mk('th', null, 'Candidat'), ...hth, mk('th', null, 'Moyenne'));
     const thead = mk('thead'); thead.append(hr);
     const tbody = mk('tbody');
     for (const x of cands) {
@@ -472,7 +482,7 @@
     }
     table.append(thead, tbody);
     const wrap = mk('div', 'pt-tablewrap'); wrap.append(table);
-    el.replaceChildren(h, info, wrap);
+    el.replaceChildren(h, info, note, wrap);
   });
 
   // Second-round polls table
